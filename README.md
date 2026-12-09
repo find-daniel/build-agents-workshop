@@ -1,5 +1,7 @@
 # Build Agents Workshop
 
+[![CI](https://github.com/find-daniel/build-agents-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/find-daniel/build-agents-workshop/actions/workflows/ci.yml)
+
 A hands-on workshop series where you build AI agents **from scratch** with the Anthropic API — no frameworks, no SDKs, just `fetch` and a loop. The point is to demystify "agents": by the end you'll see that an agent is a small, understandable idea you can write yourself.
 
 Each workshop is a self-contained ~60-minute code-along. Clone this repo once and work through them in order. This repo just gets you to the starting line — the walkthrough lives in the participant guide.
@@ -29,6 +31,16 @@ npm run check                         # should print: ✅ Anthropic API is reach
 ```
 
 If `npm run check` fails, the error message tells you what to fix (key, header, model, rate limit). Get it passing **before** the session starts.
+
+## Design decisions
+
+- **No frameworks, no SDK.** Every call is a plain `fetch` to the Messages API, so you can see exactly what an agent sends and receives. The agent itself is a `while` loop: call the model, run any tool it asks for, feed the result back, stop when it stops asking.
+- **Tools run against an in-memory file system** (`workshop-2/src/mockFiles.ts`). Nothing touches your disk, so the workshop runs anywhere and a mistaken tool call can't do damage.
+- **Tool schemas come from Zod** in workshop 2 (`toJSONSchema`), so the input an agent is allowed to send is validated by the same definition the model sees.
+- **One checkpoint file per step** (`src/checkpoints/`), so you can diff your work against a known-good state or jump back in if you fall behind.
+- **CI checks that the starters compile** on Node 20 and 22 without an API key, so a broken starter is caught before a session, not during one.
+
+<!-- TODO(Daniel): add one line on WHY you split work across sub-agents (implement -> test -> review) and one result, e.g. how many participants finished or what broke most often. -->
 
 ## Participant guides
 
