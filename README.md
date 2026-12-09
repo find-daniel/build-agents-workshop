@@ -40,7 +40,7 @@ If `npm run check` fails, the error message tells you what to fix (key, header, 
 - **One checkpoint file per step** (`src/checkpoints/`), so you can diff your work against a known-good state or jump back in if you fall behind.
 - **CI checks that the starters compile** on Node 20 and 22 without an API key, so a broken starter is caught before a session, not during one.
 
-<!-- TODO(Daniel): add one line on WHY you split work across sub-agents (implement -> test -> review) and one result, e.g. how many participants finished or what broke most often. -->
+- **Split work across specialist sub-agents** (implement → test → review). Each specialist starts with a fresh, focused context and only its own instructions, so the orchestrator's context stays small and each agent stays aligned to one job; the `[ctx]` log in workshop 2 shows the token count per agent turn. The same split is what lets independent sub-agents run in parallel for speed.
 
 ## Participant guides
 
